@@ -276,6 +276,11 @@ class MeshStore:
             ]
             return visible[-limit:]
 
+    def feed(self, limit: int = 20) -> list[dict[str, Any]]:
+        """Recent messages across all recipients, for the HUD activity feed."""
+        with self.transaction() as data:
+            return list(data.get("messages", []))[-limit:]
+
     def ack_messages(self, agent: str, message_ids: list[str] | None = None) -> int:
         with self.transaction() as data:
             count = 0

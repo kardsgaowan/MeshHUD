@@ -37,6 +37,19 @@ pip install -e .
 
 Requires Python 3.10+. Zero runtime dependencies.
 
+### Windows exe (no Python needed)
+
+Build with `scripts\build_exe.bat` (requires PyInstaller), or grab the exe from the
+latest release. One file, three modes:
+
+| Action | Result |
+|---|---|
+| **Double-click `agent-hud.exe`** | Opens the live HUD window (agents / tasks / messages / blackboard, refreshes every 2s) |
+| `agent-hud.exe serve` | Runs the stdio MCP server for MCP clients |
+| `agent-hud.exe status` / `tasks` / `kv` / `msg` | CLI against the shared state |
+
+Point the HUD and the agents at the same state file with `AGENT_HUD_DB=/abs/path/mesh.json`.
+
 ---
 
 ## Add to your MCP client
