@@ -1,0 +1,15 @@
+{
+  "upstreams": [
+    {
+      "name": "filesystem",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-filesystem", "/tmp"],
+      "enabled": true
+    },
+    {
+      "name": "echo",
+      "command": ["python", "-m", "examples.echo_server"],
+      "env": {},
+      "enabled": true
+    }
+  ]
+}
