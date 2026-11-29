@@ -24,11 +24,11 @@ jobs:
         run: python -m ruff check .
       - name: Test
         run: python -m pytest -q
-      - name: Smoke: MCP initialize over stdio
+      - name: "Smoke: MCP initialize over stdio"
         shell: bash
         run: |
           echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' | python -m agent_hud.cli serve
-      - name: E2E: two agents collaborate
+      - name: "E2E: two agents collaborate"
         run: python scripts/e2e_collaboration.py
-      - name: E2E: upstream federation
+      - name: "E2E: upstream federation"
         run: python scripts/e2e_upstream.py
