@@ -1,8 +1,8 @@
-# MeshWeave
+# MeshHUD
 
-> 让各个 agent 互相协同 —— One MCP endpoint. Every agent. Shared work.
+> 精简版多 Agent HUD —— 保留协同，移除更新 / 订阅 / 局域网 / 远程。
 
-**MeshWeave** 是一个零依赖的 MCP 联邦网关 + 多 Agent 协作层：把各个 Agent 接到同一个 MCP 端点上，它们就能共享任务、消息、上下文和彼此的工具，真正协同工作。
+**MeshHUD** 是基于自研 HUD 的精简启动器：双击 `MeshHUD.exe`，它会先把「更新、订阅、局域网、远程」四项功能的开关写死关闭，再启动 HUD 主程序。多 Agent 协同的核心能力完整保留。
 
 `meshweave` is a small, dependency-free **MCP federation gateway + multi-agent collaboration layer**. Point Claude Code, Codex, Cursor, Cline or any MCP client at one stdio server and they instantly share:
 
@@ -39,16 +39,23 @@ Requires Python 3.10+. Zero runtime dependencies.
 
 ### Windows exe (no Python needed)
 
-Build with `scripts\build_exe.bat` (requires PyInstaller), or grab the exe from the
-latest release. One file, three modes:
+Grab `MeshHUD.exe` from the [latest release](https://github.com/kardsgaowan/MeshHUD/releases/latest).
+Put it in the same folder as the original HUD binaries (`Agent HUD.exe`,
+`agent-hud-engine.exe`, `agent-hud-mcp.exe`) and double-click it. It disables four
+features before launching the HUD:
 
-| Action | Result |
+| Feature | Switch forced OFF |
 |---|---|
-| **Double-click `meshweave.exe`** | Opens the live HUD window (agents / tasks / messages / blackboard, refreshes every 2s) |
-| `meshweave.exe serve` | Runs the stdio MCP server for MCP clients |
-| `meshweave.exe status` / `tasks` / `kv` / `msg` | CLI against the shared state |
+| 更新 / Update | `autoUpdate=false`, `updater.enabled=false`, `AGY_CLI_DISABLE_AUTO_UPDATE=1` |
+| 订阅 / Subscription | `subscription.enabled=false`, `subscription.active=false` |
+| 局域网 / LAN | `local-network.enabled.v1=false` |
+| 远程 / Remote | `remote.sessions.enabled=false`, `remote.conversations=false` |
 
-Point the HUD and the agents at the same state file with `MESHWEAVE_DB=/abs/path/mesh.json`.
+Switches are written to `%APPDATA%\Agent HUD\settings.json` on every launch — fully
+reversible by deleting that file. Source: `launcher/build_launcher.py`.
+
+The underlying MCP federation engine (task queue / messages / blackboard / federated
+tools) is still available as `meshweave` CLI when needed.
 
 ---
 
