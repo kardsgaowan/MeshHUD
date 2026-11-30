@@ -15,15 +15,15 @@ from .upstream import UpstreamRegistry, load_config
 def default_db() -> Path:
     import os
 
-    return Path(os.environ.get("agent_hud_DB", Path.home() / ".agent-hud" / "mesh.json"))
+    return Path(os.environ.get("meshweave_DB", Path.home() / ".meshweave" / "mesh.json"))
 
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="agent-hud",
+        prog="meshweave",
         description="Federate MCP servers and let multiple coding agents collaborate on shared tasks.",
     )
-    p.add_argument("--version", action="version", version=f"agent-hud {__version__}")
+    p.add_argument("--version", action="version", version=f"meshweave {__version__}")
     p.add_argument("--db", type=Path, help=f"state file (default: {default_db()})")
     p.add_argument("--config", type=Path, help="upstream MCP servers JSON config")
     sub = p.add_subparsers(dest="command")

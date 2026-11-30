@@ -1,11 +1,11 @@
 @echo off
-REM Build the AGENT-HUD launcher exe (Windows).
-REM Output: dist\agent-hud.exe  -- double-click to open the live HUD window.
+REM Build the MeshWeave launcher exe (Windows).
+REM Output: dist\meshweave.exe  -- double-click to open the live HUD window.
 cd /d "%~dp0.."
-python -m PyInstaller --clean --noconfirm agent-hud.spec
+python -m PyInstaller --clean --noconfirm meshweave.spec
 echo.
-echo Built: dist\agent-hud.exe
+echo Built: dist\meshweave.exe
 echo   double-click        -> live HUD window
-echo   agent-hud.exe serve -> stdio MCP server
-echo   agent-hud.exe status-> CLI status
+echo   meshweave.exe serve -> stdio MCP server
+echo   meshweave.exe status-> CLI status
 pause

@@ -1,19 +1,19 @@
-# Connect your MCP client to agent-hud
+# Connect your MCP client to meshweave
 
-All clients use the same stdio server. Use an **absolute path** for `agent_hud_DB` so every
+All clients use the same stdio server. Use an **absolute path** for `meshweave_DB` so every
 agent instance opens the same state file.
 
 ## Claude Code
 
-`.mcp.json` in your project (or `claude mcp add mesh -- agent-hud serve`):
+`.mcp.json` in your project (or `claude mcp add mesh -- meshweave serve`):
 
 ```json
 {
   "mcpServers": {
     "mesh": {
-      "command": "agent-hud",
+      "command": "meshweave",
       "args": ["serve"],
-      "env": { "agent_hud_DB": "/abs/path/mesh.json" }
+      "env": { "meshweave_DB": "/abs/path/mesh.json" }
     }
   }
 }
@@ -25,9 +25,9 @@ agent instance opens the same state file.
 
 ```toml
 [mcp_servers.mesh]
-command = "agent-hud"
+command = "meshweave"
 args = ["serve"]
-env = { agent_hud_DB = "/abs/path/mesh.json" }
+env = { meshweave_DB = "/abs/path/mesh.json" }
 ```
 
 ## Cursor
@@ -38,9 +38,9 @@ env = { agent_hud_DB = "/abs/path/mesh.json" }
 {
   "mcpServers": {
     "mesh": {
-      "command": "agent-hud",
+      "command": "meshweave",
       "args": ["serve"],
-      "env": { "agent_hud_DB": "/abs/path/mesh.json" }
+      "env": { "meshweave_DB": "/abs/path/mesh.json" }
     }
   }
 }
@@ -48,7 +48,7 @@ env = { agent_hud_DB = "/abs/path/mesh.json" }
 
 ## Cline / other clients
 
-Same shape: stdio transport, command `agent-hud`, args `["serve"]`, one env var.
+Same shape: stdio transport, command `meshweave`, args `["serve"]`, one env var.
 
 ## First prompt for each agent
 

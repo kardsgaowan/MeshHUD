@@ -23,7 +23,7 @@ A = {"type": "array", "items": {"type": "string"}}
 
 def build_server(store: MeshStore, upstream: UpstreamRegistry | None = None) -> MCPServer:
     """Construct an MCPServer with all mesh + upstream tools registered."""
-    server = MCPServer(name="agent-hud", version="0.1.0")
+    server = MCPServer(name="meshweave", version="0.1.0")
     upstream = upstream or UpstreamRegistry([])
 
     def define(name: str, description: str, schema: dict[str, Any], handler) -> None:

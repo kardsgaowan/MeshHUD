@@ -2,11 +2,11 @@
 from PyInstaller.utils.hooks import collect_submodules
 
 a = Analysis(
-    ['agent_hud_entry.py'],
+    ['meshweave_entry.py'],
     pathex=[],
     binaries=[],
     datas=[],
-    hiddenimports=collect_submodules('agent_hud'),
+    hiddenimports=collect_submodules('meshweave'),
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
@@ -21,7 +21,7 @@ exe = EXE(
     a.zipfiles,
     a.datas,
     [],
-    name='agent-hud',
+    name='meshweave',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

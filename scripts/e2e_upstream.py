@@ -22,7 +22,7 @@ def main() -> int:
         encoding="utf-8",
     )
     proc = subprocess.Popen(
-        [sys.executable, "-m", "agent_hud.cli", "--config", str(config), "serve"],
+        [sys.executable, "-m", "meshweave.cli", "--config", str(config), "serve"],
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,

@@ -13,19 +13,19 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-REPO = "kardsgaowan/AGENT-HUD"
+REPO = "kardsgaowan/MeshWeave"
 TAG = "v1.0.1"
 API = "https://api.github.com"
 DIST = Path(__file__).resolve().parent.parent / "dist"
-ASSETS = ["Agent HUD.exe", "agent-hud-engine.exe", "agent-hud-mcp.exe", "uninstall.exe"]
-NOTES = """## AGENT-HUD v1.0.1 — 让各个 Agent 互相协同
+ASSETS = ["MeshWeave.exe", "meshweave-engine.exe", "meshweave-mcp.exe", "uninstall.exe"]
+NOTES = """## MeshWeave v1.0.1 — 让各个 Agent 互相协同
 
 自研 1.0.1 版本：完整的桌面 HUD + MCP 联邦网关，多 Agent 通过 MCP 端点协同工作。
 
 ### 包含的可执行文件
-- `Agent HUD.exe` — 桌面主程序：实时显示各 Agent 的任务、消息、黑板状态
-- `agent-hud-engine.exe` — 协作引擎
-- `agent-hud-mcp.exe` — MCP 服务运行时
+- `MeshWeave.exe` — 桌面主程序：实时显示各 Agent 的任务、消息、黑板状态
+- `meshweave-engine.exe` — 协作引擎
+- `meshweave-mcp.exe` — MCP 服务运行时
 - `uninstall.exe` — 卸载器
 
 ### 核心能力
@@ -57,7 +57,7 @@ def get_token() -> str:
 def req(url: str, token: str, method: str = "GET", body: bytes | None = None,
         content_type: str = "application/json") -> tuple[int, object]:
     headers = {
-        "User-Agent": "agent-hud-release",
+        "User-Agent": "meshweave-release",
         "Accept": "application/vnd.github+json",
         "Authorization": f"Bearer {token}",
         "X-GitHub-Api-Version": "2022-11-28",

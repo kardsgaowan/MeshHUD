@@ -7,11 +7,11 @@ from pathlib import Path
 
 import pytest
 
-from agent_hud.cli import main
-from agent_hud.protocol import MCPServer, ToolDefinition, ToolResult
-from agent_hud.server import build_server
-from agent_hud.store import MeshStore
-from agent_hud.upstream import UpstreamRegistry
+from meshweave.cli import main
+from meshweave.protocol import MCPServer, ToolDefinition, ToolResult
+from meshweave.server import build_server
+from meshweave.store import MeshStore
+from meshweave.upstream import UpstreamRegistry
 
 
 @pytest.fixture
@@ -28,7 +28,7 @@ def test_protocol_initialize_and_tools_list():
         lambda a: ToolResult(a.get("text", "")),
     )
     init = server.handle({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
-    assert init and init["result"]["serverInfo"]["name"] == "agent-hud"
+    assert init and init["result"]["serverInfo"]["name"] == "meshweave"
 
     tools = server.handle({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
     assert tools and tools["result"]["tools"][0]["name"] == "echo"

@@ -1,7 +1,7 @@
 """Desktop HUD window: live view of the shared agent collaboration state.
 
-Double-click `agent-hud.exe` (no args) -> this window opens and refreshes every
-2 seconds. It reads the same AGENT_HUD_DB the MCP server writes.
+Double-click `meshweave.exe` (no args) -> this window opens and refreshes every
+2 seconds. It reads the same MESHWEAVE_DB the MCP server writes.
 """
 from __future__ import annotations
 
@@ -14,18 +14,18 @@ from .store import MeshStore
 
 
 def _db_path() -> Path:
-    return Path(os.environ.get("AGENT_HUD_DB", Path.home() / ".agent-hud" / "mesh.json"))
+    return Path(os.environ.get("MESHWEAVE_DB", Path.home() / ".meshweave" / "mesh.json"))
 
 
 def main() -> None:  # pragma: no cover - GUI
     root = tk.Tk()
-    root.title("AGENT-HUD - 多 Agent 协同面板")
+    root.title("MeshWeave - 多 Agent 协同面板")
     root.geometry("900x620")
     root.configure(bg="#0d1117")
 
     header = tk.Label(
         root,
-        text="AGENT-HUD  ·  让各个 Agent 互相协同",
+        text="MeshWeave  ·  让各个 Agent 互相协同",
         fg="#58a6ff",
         bg="#0d1117",
         font=("Consolas", 15, "bold"),

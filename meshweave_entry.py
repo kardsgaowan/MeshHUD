@@ -1,11 +1,11 @@
-"""Executable entry point for AGENT-HUD.
+"""Executable entry point for MeshWeave.
 
 - Double-click / no args  -> desktop HUD window (live collaboration dashboard)
 - With CLI args           -> CLI (serve / status / tasks / kv / msg / --version)
 """
 import sys
 
-from agent_hud.cli import main as cli_main
+from meshweave.cli import main as cli_main
 
 
 def main() -> None:
@@ -13,7 +13,7 @@ def main() -> None:
         cli_main()
         return
     # No args: launch the live HUD window.
-    from agent_hud.hud import main as hud_main
+    from meshweave.hud import main as hud_main
 
     hud_main()
 

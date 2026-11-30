@@ -52,7 +52,7 @@ INTERNAL_ERROR = -32603
 class MCPServer:
     """Tiny MCP server for JSON-RPC messages passed in as dicts."""
 
-    def __init__(self, name: str = "agent-hud", version: str = "0.1.0") -> None:
+    def __init__(self, name: str = "meshweave", version: str = "0.1.0") -> None:
         self.name = name
         self.version = version
         self._tools: dict[str, tuple[ToolDefinition, Callable[[dict[str, Any]], Any]]] = {}

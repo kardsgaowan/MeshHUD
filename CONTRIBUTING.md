@@ -1,12 +1,12 @@
-# Contributing to agent-hud
+# Contributing to meshweave
 
 Thanks for helping build the agent collaboration layer.
 
 ## Setup
 
 ```bash
-git clone https://github.com/kardsgaowan/AGENT-HUD.git
-cd agent-hud
+git clone https://github.com/kardsgaowan/MeshWeave.git
+cd meshweave
 python -m pip install -e ".[dev]"
 python -m pytest -q
 python -m ruff check .
@@ -21,7 +21,7 @@ python -m ruff check .
 
 ## Adding a tool
 
-1. Add `define(...)` in `agent_hud/server.py`.
+1. Add `define(...)` in `meshweave/server.py`.
 2. Register its schema with clear descriptions (agents read these to decide what to call).
 3. Add a test in `tests/test_mesh.py` exercising the tool through JSON-RPC.
 4. Document it in the tool table in README.

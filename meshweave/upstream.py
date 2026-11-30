@@ -1,6 +1,6 @@
 """Federate external MCP servers behind one mesh endpoint.
 
-Each upstream is a normal MCP server started over stdio. agent-hud discovers
+Each upstream is a normal MCP server started over stdio. meshweave discovers
 its tools at startup and re-exports them, so any agent connected to the mesh
 sees every upstream tool as if it were local.
 """
@@ -62,7 +62,7 @@ class UpstreamClient:
             {
                 "protocolVersion": "2024-11-05",
                 "capabilities": {},
-                "clientInfo": {"name": "agent-hud", "version": "0.1.0"},
+                "clientInfo": {"name": "meshweave", "version": "0.1.0"},
             },
         )
         self._notify("notifications/initialized", {})

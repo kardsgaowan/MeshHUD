@@ -1,10 +1,10 @@
-# AGENT-HUD
+# MeshWeave
 
 > 让各个 agent 互相协同 —— One MCP endpoint. Every agent. Shared work.
 
-**AGENT-HUD** 是一个零依赖的 MCP 联邦网关 + 多 Agent 协作层：把各个 Agent 接到同一个 MCP 端点上，它们就能共享任务、消息、上下文和彼此的工具，真正协同工作。
+**MeshWeave** 是一个零依赖的 MCP 联邦网关 + 多 Agent 协作层：把各个 Agent 接到同一个 MCP 端点上，它们就能共享任务、消息、上下文和彼此的工具，真正协同工作。
 
-`agent-hud` is a small, dependency-free **MCP federation gateway + multi-agent collaboration layer**. Point Claude Code, Codex, Cursor, Cline or any MCP client at one stdio server and they instantly share:
+`meshweave` is a small, dependency-free **MCP federation gateway + multi-agent collaboration layer**. Point Claude Code, Codex, Cursor, Cline or any MCP client at one stdio server and they instantly share:
 
 - a **task queue** with atomic claim / complete (no two agents do the same work),
 - an **inbox** for direct + broadcast messages between agents,
@@ -18,7 +18,7 @@ No cloud, no accounts, no vendor lock-in. State is one JSON file on your machine
 
 ## Why
 
-Coding agents are better in a pack — but they don't talk to each other. Each one has its own session, its own tools, its own blind spots. `agent-hud` gives them a **shared plane** over the protocol they already speak (MCP), so:
+Coding agents are better in a pack — but they don't talk to each other. Each one has its own session, its own tools, its own blind spots. `meshweave` gives them a **shared plane** over the protocol they already speak (MCP), so:
 
 - a planner can drop tasks that an implementer picks up;
 - a reviewer can post findings to the blackboard that the implementer reads;
@@ -30,7 +30,7 @@ Coding agents are better in a pack — but they don't talk to each other. Each o
 ## Install
 
 ```bash
-pip install agent-hud
+pip install meshweave
 # or from source
 pip install -e .
 ```
@@ -44,11 +44,11 @@ latest release. One file, three modes:
 
 | Action | Result |
 |---|---|
-| **Double-click `agent-hud.exe`** | Opens the live HUD window (agents / tasks / messages / blackboard, refreshes every 2s) |
-| `agent-hud.exe serve` | Runs the stdio MCP server for MCP clients |
-| `agent-hud.exe status` / `tasks` / `kv` / `msg` | CLI against the shared state |
+| **Double-click `meshweave.exe`** | Opens the live HUD window (agents / tasks / messages / blackboard, refreshes every 2s) |
+| `meshweave.exe serve` | Runs the stdio MCP server for MCP clients |
+| `meshweave.exe status` / `tasks` / `kv` / `msg` | CLI against the shared state |
 
-Point the HUD and the agents at the same state file with `AGENT_HUD_DB=/abs/path/mesh.json`.
+Point the HUD and the agents at the same state file with `MESHWEAVE_DB=/abs/path/mesh.json`.
 
 ---
 
@@ -60,15 +60,15 @@ Claude Code / Codex / Cursor / Cline — add one stdio server:
 {
   "mcpServers": {
     "mesh": {
-      "command": "agent-hud",
+      "command": "meshweave",
       "args": ["serve"],
-      "env": { "agent_hud_DB": "/absolute/path/to/mesh.json" }
+      "env": { "meshweave_DB": "/absolute/path/to/mesh.json" }
     }
   }
 }
 ```
 
-Every agent pointed at the same `agent_hud_DB` file sees the same shared state.
+Every agent pointed at the same `meshweave_DB` file sees the same shared state.
 
 ---
 
@@ -132,7 +132,7 @@ Create `mcp-config.json`:
 Then:
 
 ```bash
-agent-hud serve --config mcp-config.json
+meshweave serve --config mcp-config.json
 ```
 
 All upstream tools appear as `ext_<tool_name>` (collisions auto-prefixed with the upstream name). If an upstream fails to start, the mesh still boots and reports the error via `mesh_upstreams`.
@@ -142,13 +142,13 @@ All upstream tools appear as `ext_<tool_name>` (collisions auto-prefixed with th
 ## CLI (inspect from a shell)
 
 ```bash
-agent-hud status                       # counts of agents / tasks / messages / keys
-agent-hud agents                       # who's connected
-agent-hud tasks --status open          # open work
-agent-hud kv design                    # read blackboard key
-agent-hud kv design --set '{"a":1}'    # write JSON value
-agent-hud msg "start the review" --to reviewer
-agent-hud msg --inbox reviewer         # read someone's inbox
+meshweave status                       # counts of agents / tasks / messages / keys
+meshweave agents                       # who's connected
+meshweave tasks --status open          # open work
+meshweave kv design                    # read blackboard key
+meshweave kv design --set '{"a":1}'    # write JSON value
+meshweave msg "start the review" --to reviewer
+meshweave msg --inbox reviewer         # read someone's inbox
 ```
 
 ---
@@ -169,7 +169,7 @@ The most valuable contributions right now:
 1. **Adapters / examples** for more MCP clients (Cline, Continue, OpenCode, ...).
 2. **Upstream recipes** for popular MCP servers.
 3. **Transport**: optional HTTP/SSE bridge alongside stdio.
-4. **UX**: richer CLI (`agent-hud watch`, TUI) and better error messages.
+4. **UX**: richer CLI (`meshweave watch`, TUI) and better error messages.
 5. **Tests** on macOS / Windows / Linux (CI already matrixes all three).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Issues and PRs welcome.

@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import sys
 
-from agent_hud.protocol import MCPServer, ToolDefinition, ToolResult
+from meshweave.protocol import MCPServer, ToolDefinition, ToolResult
 
 server = MCPServer(name="echo-upstream", version="0.1.0")
 server.tool(

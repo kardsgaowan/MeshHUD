@@ -3,13 +3,13 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "agent-hud"
+name = "meshweave"
 version = "0.1.0"
 description = "Federate MCP servers and let multiple coding agents collaborate on shared tasks, messages and context."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
-authors = [{ name = "agent-hud contributors" }]
+authors = [{ name = "meshweave contributors" }]
 keywords = ["mcp", "agent", "multi-agent", "collaboration", "model-context-protocol", "codex", "claude-code"]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -29,10 +29,10 @@ dependencies = []
 dev = ["pytest>=7", "ruff>=0.4"]
 
 [project.scripts]
-agent-hud = "agent_hud.cli:main"
+meshweave = "meshweave.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["agent_hud*"]
+include = ["meshweave*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

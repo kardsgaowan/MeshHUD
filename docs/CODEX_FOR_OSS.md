@@ -1,10 +1,10 @@
-# Codex for Open Source 申请要点（agent-hud）
+# Codex for Open Source 申请要点（meshweave）
 
 Source: https://openai.com/zh-Hans-CN/form/codex-for-oss/
 
 ## 项目一句话
 
-agent-hud 是一个零依赖的 MCP 联邦网关，让多个编程 Agent（Claude Code / Codex / Cursor / Cline）通过同一个 stdio MCP endpoint 协同：共享任务队列、消息、黑板、Agent 注册，并把任意外部 MCP server 的工具聚合成一个命名空间。
+meshweave 是一个零依赖的 MCP 联邦网关，让多个编程 Agent（Claude Code / Codex / Cursor / Cline）通过同一个 stdio MCP endpoint 协同：共享任务队列、消息、黑板、Agent 注册，并把任意外部 MCP server 的工具聚合成一个命名空间。
 
 ## 申请表字段建议
 
@@ -13,7 +13,7 @@ agent-hud 是一个零依赖的 MCP 联邦网关，让多个编程 Agent（Claud
 - GitHub 星标数 / 月下载量：如实填写当前数据；早期可用下面"生态重要性"论证补强。
 - 为什么项目对生态重要（500 字以内，示例）：
 
-  > MCP 让单个 Agent 连上工具，但没有让多个 Agent 互相协作。agent-hud 填补这一空白：它把任务分发、原子认领、Agent 间消息、共享上下文做成一组 MCP 工具，任何支持 MCP 的客户端零改造即可接入。项目纯 Python 标准库实现、零运行时依赖，跨 Linux/macOS/Windows，CI 覆盖 3 系统 × 2 Python 版本。随着多 Agent 工作流普及，这类"协作总线"是基础设施层组件，服务于整个 MCP 生态而非单一厂商。
+  > MCP 让单个 Agent 连上工具，但没有让多个 Agent 互相协作。meshweave 填补这一空白：它把任务分发、原子认领、Agent 间消息、共享上下文做成一组 MCP 工具，任何支持 MCP 的客户端零改造即可接入。项目纯 Python 标准库实现、零运行时依赖，跨 Linux/macOS/Windows，CI 覆盖 3 系统 × 2 Python 版本。随着多 Agent 工作流普及，这类"协作总线"是基础设施层组件，服务于整个 MCP 生态而非单一厂商。
 
 ## 维护活动证据（随申请附上）
 

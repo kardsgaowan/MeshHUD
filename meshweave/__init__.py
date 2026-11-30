@@ -1,4 +1,4 @@
-"""agent-hud: a federation bus that lets independent coding agents collaborate over MCP.
+"""meshweave: a federation bus that lets independent coding agents collaborate over MCP.
 
 Any MCP client (Claude Code, Codex, Cursor, Cline, ...) connects to one stdio
 server and gets: shared tasks, messages, a key/value blackboard, an agent

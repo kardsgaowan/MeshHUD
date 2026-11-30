@@ -27,7 +27,7 @@ jobs:
       - name: "Smoke: MCP initialize over stdio"
         shell: bash
         run: |
-          echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' | python -m agent_hud.cli serve
+          echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' | python -m meshweave.cli serve
       - name: "E2E: two agents collaborate"
         run: python scripts/e2e_collaboration.py
       - name: "E2E: upstream federation"

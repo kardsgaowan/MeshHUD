@@ -1,6 +1,6 @@
 """End-to-end proof: two agents collaborate through the real stdio MCP server.
 
-Spawns `agent-hud serve`, speaks JSON-RPC to its stdin/stdout, and runs a
+Spawns `meshweave serve`, speaks JSON-RPC to its stdin/stdout, and runs a
 planner -> worker workflow. Exits non-zero on any failure.
 """
 from __future__ import annotations
@@ -37,7 +37,7 @@ class Client:
 def main() -> int:
     db = Path(tempfile.mkdtemp(prefix="mesh-e2e-")) / "mesh.json"
     proc = subprocess.Popen(
-        [sys.executable, "-m", "agent_hud.cli", "--db", str(db), "serve"],
+        [sys.executable, "-m", "meshweave.cli", "--db", str(db), "serve"],
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
@@ -48,7 +48,7 @@ def main() -> int:
     try:
         c = Client(proc)
         init = c.call("initialize", {"protocolVersion": "2024-11-05"})
-        assert init["serverInfo"]["name"] == "agent-hud"
+        assert init["serverInfo"]["name"] == "meshweave"
 
         def tool(name: str, args: dict) -> dict:
             return c.call("tools/call", {"name": name, "arguments": args})
@@ -75,7 +75,7 @@ def main() -> int:
 
         status = tool("mesh_status", {})["structuredContent"]
         assert status["tasks"] == 1 and status["agents"] == 2 and status["messages"] == 1
-        print("E2E OK: planner -> worker collaboration through agent-hud stdio server")
+        print("E2E OK: planner -> worker collaboration through meshweave stdio server")
         print(json.dumps(status, ensure_ascii=False, indent=2))
         return 0
     finally:
