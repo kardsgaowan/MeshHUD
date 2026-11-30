@@ -14,11 +14,13 @@ import urllib.request
 from pathlib import Path
 
 REPO = "kardsgaowan/MeshWeave"
-TAG = "v1.0.1"
+TAG = "v1.0.2"
 API = "https://api.github.com"
 DIST = Path(__file__).resolve().parent.parent / "dist"
-ASSETS = ["MeshWeave.exe", "meshweave-engine.exe", "meshweave-mcp.exe", "uninstall.exe"]
-NOTES = """## MeshWeave v1.0.1 — 让各个 Agent 互相协同
+ASSETS = ["meshweave.exe"]
+NOTES = """## MeshWeave v1.0.2 — 让各个 Agent 互相协同
+
+自研版本，项目由 AGENT-HUD 更名为 MeshWeave，采用独立架构与实现：零依赖 MCP 联邦网关 + 多 Agent 协作总线。
 
 自研 1.0.1 版本：完整的桌面 HUD + MCP 联邦网关，多 Agent 通过 MCP 端点协同工作。
 
